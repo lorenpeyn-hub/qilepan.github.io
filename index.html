@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qile Pan · 潘其乐</title>
+<meta name="description" content="Qile Pan (Loren Peyn) — Digital Communication & Culture. A personal site." />
+
+<!-- Fonts: Fraunces (display serif) + Cormorant Garamond (body serif) + JetBrains Mono (accents) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #f4ecd8;
+    --cream-deep: #ede2c7;
+    --paper: #faf6ec;
+    --ink: #2b241c;
+    --ink-soft: #5c4f3f;
+    --ink-faint: #8a7a64;
+    --accent: #a8472a;       /* terracotta */
+    --accent-soft: #c97a55;
+    --rule: #d4c5a3;
+    --gold: #b08a4a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', 'Songti SC', serif;
+    font-size: 19px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Paper grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.13  0 0 0 0 0.09  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  /* Subtle vignette */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(80, 60, 40, 0.08) 100%);
+  }
+
+  .content { position: relative; z-index: 2; }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 1.4rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    background: rgba(244, 236, 216, 0.7);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  nav.scrolled { border-bottom-color: var(--rule); }
+
+  .nav-mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    font-style: italic;
+  }
+  .nav-mark span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.25s ease;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .lang-toggle {
+    background: none;
+    border: 1px solid var(--ink-soft);
+    color: var(--ink-soft);
+    padding: 0.3rem 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-radius: 2px;
+  }
+  .lang-toggle:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    padding: 8rem 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-meta::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--ink-faint);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .italic {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero h1 .small-cn {
+    display: block;
+    font-size: 0.45em;
+    color: var(--ink-soft);
+    font-weight: 400;
+    margin-top: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-tag {
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--ink-soft);
+    max-width: 32ch;
+    line-height: 1.4;
+    margin-top: 2rem;
+  }
+
+  .hero-right {
+    position: relative;
+    aspect-ratio: 3/4;
+    max-height: 70vh;
+  }
+
+  .hero-frame {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    box-shadow:
+      0 1px 0 var(--cream-deep) inset,
+      0 30px 60px -20px rgba(80, 60, 40, 0.25);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hero-frame::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--rule);
+    pointer-events: none;
+  }
+
+  .frame-corner {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-faint);
+  }
+  .frame-corner.tl { align-self: flex-start; }
+  .frame-corner.br { align-self: flex-end; text-align: right; }
+
+  .frame-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1rem;
+  }
+  .frame-glyph {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 7rem;
+    color: var(--accent);
+    line-height: 1;
+    transform: rotate(-3deg);
+  }
+  .frame-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+  }
+  .frame-rule {
+    width: 60%;
+    height: 1px;
+    background: var(--rule);
+    margin: 0.5rem 0;
+  }
+  .frame-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+
+  /* Decorative scroll indicator */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .scroll-cue::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--ink-faint);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleX(1); opacity: 0.4; }
+    50% { transform: scaleX(1.5); opacity: 1; }
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    align-items: baseline;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-num::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ============ ABOUT ============ */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-aside {
+    position: sticky;
+    top: 8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+  .about-aside dt {
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    letter-spacing: 0.15em;
+    font-size: 0.65rem;
+    margin-top: 1.2rem;
+  }
+  .about-aside dt:first-child { margin-top: 0; }
+  .about-aside dd {
+    color: var(--ink);
+    margin-left: 0;
+  }
+
+  .about-prose p {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+  .about-prose p:first-child::first-letter {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 4.5rem;
+    float: left;
+    line-height: 0.85;
+    padding: 0.4rem 0.8rem 0 0;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .about-prose .signature {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .about-prose .signature::before {
+    content: '—';
+    color: var(--accent);
+  }
+
+  /* ============ WORKS ============ */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+  }
+
+  .work {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+  }
+  .work:hover { transform: translateY(-6px); }
+
+  .work-img {
+    aspect-ratio: 4/5;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .work-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(168, 71, 42, 0.05));
+    pointer-events: none;
+  }
+
+  .work-glyph {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 5rem;
+    color: var(--accent-soft);
+    opacity: 0.6;
+  }
+
+  .work-num {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-faint);
+  }
+
+  .work:nth-child(1) { grid-column: span 5; }
+  .work:nth-child(2) { grid-column: span 4; margin-top: 4rem; }
+  .work:nth-child(3) { grid-column: span 3; }
+  .work:nth-child(4) { grid-column: span 4; }
+  .work:nth-child(5) { grid-column: span 4; margin-top: 3rem; }
+  .work:nth-child(6) { grid-column: span 4; }
+
+  .work-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.4rem;
+  }
+  .work-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .work-title em { font-style: italic; color: var(--accent); }
+  .work-desc {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
+
+  /* ============ TIMELINE ============ */
+  #timeline { background: var(--cream-deep); margin: 4rem 0; max-width: none; padding: 6rem 3rem; }
+  #timeline .timeline-inner { max-width: 1400px; margin: 0 auto; }
+
+  .timeline-list {
+    position: relative;
+    padding-left: 3rem;
+    margin-top: 3rem;
+  }
+  .timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8rem;
+    bottom: 0.8rem;
+    width: 1px;
+    background: var(--ink-faint);
+    opacity: 0.4;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 1.8rem 0;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 3rem;
+    border-bottom: 1px solid var(--rule);
+    transition: padding-left 0.4s ease;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-item:hover { padding-left: 1rem; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -3.4rem;
+    top: 2.4rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cream-deep);
+    border: 1.5px solid var(--accent);
+    transition: transform 0.3s ease;
+  }
+  .timeline-item:hover::before {
+    background: var(--accent);
+    transform: scale(1.3);
+  }
+
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    padding-top: 0.4rem;
+  }
+
+  .timeline-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .timeline-title em { font-style: italic; color: var(--accent); }
+
+  .timeline-place {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-detail {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* ============ CONTACT ============ */
+  #contact {
+    text-align: center;
+    padding: 8rem 3rem;
+  }
+
+  .contact-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 6rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    max-width: 20ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .contact-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-sub {
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--ink-soft);
+    margin-bottom: 3rem;
+  }
+
+  .contact-mail {
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 0.3rem;
+    transition: all 0.3s ease;
+  }
+  .contact-mail:hover {
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .socials {
+    margin-top: 3.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .socials a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.25s ease;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .socials a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .socials a:hover { color: var(--accent); }
+  .socials a:hover::after { transform: scaleX(1); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  footer .ornament {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--accent);
+    font-size: 1.2rem;
+  }
+
+  /* ============ ENTRANCE ANIMATIONS ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-meta { animation: fadeUp 1s ease 0.1s both; }
+  .hero h1 { animation: fadeUp 1s ease 0.3s both; }
+  .hero-tag { animation: fadeUp 1s ease 0.5s both; }
+  .hero-right { animation: fadeUp 1.2s ease 0.7s both; }
+  .scroll-cue { animation: fadeUp 1s ease 1s both; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; font-size: 0.65rem; }
+    .nav-links a:nth-child(1), .nav-links a:nth-child(2) { display: none; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 6rem 1.5rem 3rem;
+      gap: 3rem;
+    }
+    .hero-right { max-height: 50vh; aspect-ratio: 4/5; }
+    .scroll-cue { display: none; }
+
+    section { padding: 4rem 1.5rem; }
+    .section-header {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    #about .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-aside { position: static; }
+
+    .works-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .work:nth-child(n) { grid-column: span 1; margin-top: 0; }
+
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      padding: 1.4rem 0;
+    }
+    #timeline { padding: 4rem 1.5rem; }
+    .timeline-list { padding-left: 1.5rem; }
+    .timeline-item::before { left: -1.9rem; top: 2rem; }
+
+    #contact { padding: 5rem 1.5rem; }
+    .socials { flex-wrap: wrap; gap: 1.2rem; }
+
+    footer {
+      padding: 2rem 1.5rem;
+      flex-direction: column;
+      gap: 0.8rem;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+
+<body>
+<div class="content">
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="nav-mark"><span>※</span> &nbsp;Qile Pan <em>·</em> 潘其乐</div>
+  <div class="nav-links">
+    <a href="#about" data-en="About" data-zh="关于">关于</a>
+    <a href="#works" data-en="Works" data-zh="作品">作品</a>
+    <a href="#timeline" data-en="Timeline" data-zh="时间线">时间线</a>
+    <a href="#contact" data-en="Contact" data-zh="联系">联系</a>
+    <button class="lang-toggle" id="langToggle">EN / 中</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-left">
+    <div class="hero-meta" data-en="Est. 2003 · Currently in Sydney" data-zh="生于 2003 · 现居悉尼">生于 2003 · 现居悉尼</div>
+    <h1>
+      <span data-en="Qile" data-zh="潘">潘</span>
+      <span class="italic" data-en="Pan" data-zh="其乐">其乐</span>
+      <span class="small-cn" data-en="— Loren Peyn" data-zh="LOREN PEYN · QILE PAN">LOREN PEYN · QILE PAN</span>
+    </h1>
+    <p class="hero-tag" data-en="A media graduate writing the next chapter in digital communication & culture." data-zh="传媒本科出身，正在悉尼大学攻读数字传播与文化硕士——记录、阅读、与思考。">传媒本科出身，正在悉尼大学攻读数字传播与文化硕士——记录、阅读、与思考。</p>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-frame">
+      <div class="frame-corner tl">№ 001 — PORTFOLIO</div>
+      <div class="frame-center">
+        <div class="frame-glyph">Q.P</div>
+        <div class="frame-rule"></div>
+        <div class="frame-label" data-en="a working journal" data-zh="一册写作日志">一册写作日志</div>
+        <div class="frame-rule"></div>
+        <div class="frame-meta">MMXXVI · SYDNEY</div>
+      </div>
+      <div class="frame-corner br">PRESS · INK · PIXEL</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" data-en="Scroll to read" data-zh="向下阅读">向下阅读</div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-num">§ 01 / <span data-en="About" data-zh="关于">关于</span></div>
+    <h2 class="section-title">
+      <span data-en="A few words" data-zh="几句">几句</span>
+      <em data-en="about me." data-zh="关于我。">关于我。</em>
+    </h2>
+  </div>
+
+  <div class="about-grid">
+    <aside class="about-aside reveal">
+      <dl>
+        <dt data-en="Name" data-zh="姓名">姓名</dt>
+        <dd>Qile Pan / 潘其乐</dd>
+        <dt data-en="Pen Name" data-zh="笔名">笔名</dt>
+        <dd>Loren Peyn</dd>
+        <dt data-en="Born" data-zh="出生">出生</dt>
+        <dd>11 · 02 · 2003</dd>
+        <dt data-en="Based in" data-zh="现居">现居</dt>
+        <dd data-en="Sydney, AU" data-zh="澳大利亚 · 悉尼">澳大利亚 · 悉尼</dd>
+        <dt data-en="Field" data-zh="方向">方向</dt>
+        <dd data-en="Media · Digital Culture" data-zh="传媒 · 数字文化">传媒 · 数字文化</dd>
+        <dt data-en="Languages" data-zh="语言">语言</dt>
+        <dd>中文 · English</dd>
+      </dl>
+    </aside>
+
+    <div class="about-prose reveal">
+      <p data-en="I am a media writer and emerging digital-culture researcher. After completing my undergraduate degree in Media at Coventry University in 2024, I am now reading for a Master's in Digital Communication & Culture at the University of Sydney." data-zh="我是一名传媒写作者，也是初出茅庐的数字文化研究者。2024 年毕业于英国考文垂大学传媒专业，目前在悉尼大学修读数字传播与文化硕士课程。">我是一名传媒写作者，也是初出茅庐的数字文化研究者。2024 年毕业于英国考文垂大学传媒专业，目前在悉尼大学修读数字传播与文化硕士课程。</p>
+      <p data-en="My work moves between two languages and three cities. I am drawn to how stories live online — how a meme migrates, how a community forms around a feed, how words become code and code becomes culture." data-zh="我的写作游走在两种语言、三座城市之间。我着迷于故事在网络中的样态——一个模因如何迁徙、一个社群如何围绕一条信息流凝结、文字如何变成代码、代码又如何反过来塑造文化。">我的写作游走在两种语言、三座城市之间。我着迷于故事在网络中的样态——一个模因如何迁徙、一个社群如何围绕一条信息流凝结、文字如何变成代码、代码又如何反过来塑造文化。</p>
+      <p data-en="When I am not writing, I am usually reading film criticism, drinking too much coffee, or trying to convince my flatmates that letterpress is not dead." data-zh="不写作的时候，我通常在读影评、喝过量的咖啡，或者试图说服室友：活字印刷其实没死。">不写作的时候，我通常在读影评、喝过量的咖啡，或者试图说服室友：活字印刷其实没死。</p>
+      <div class="signature" data-en="Loren" data-zh="其乐">其乐</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKS ============ -->
+<section id="works">
+  <div class="section-header reveal">
+    <div class="section-num">§ 02 / <span data-en="Selected Works" data-zh="精选作品">精选作品</span></div>
+    <h2 class="section-title">
+      <span data-en="Things I" data-zh="我">我</span>
+      <em data-en="have made." data-zh="做过的一些事。">做过的一些事。</em>
+    </h2>
+  </div>
+
+  <div class="works-grid">
+    <article class="work reveal">
+      <div class="work-img">
+        <span class="work-num">№ 01</span>
+        <span class="work-glyph">A.</span>
+      </div>
+      <div class="work-tag" data-en="Long-form essay · 2024" data-zh="长篇随笔 · 2024">长篇随笔 · 2024</div>
+      <h3 class="work-title" data-en="On the Quiet Death of the Hyperlink" data-zh="超链接之静默消亡">超链接之静默消亡</h3>
+      <p class="work-desc" data-en="A meditation on closed platforms, ranked feeds, and what we lost when the open web stopped being open." data-zh="一篇关于封闭平台、算法信息流，以及"开放网络"之死的随笔。">一篇关于封闭平台、算法信息流，以及"开放网络"之死的随笔。</p>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-img">
+        <span class="work-num">№ 02</span>
+        <span class="work-glyph">V.</span>
+      </div>
+      <div class="work-tag" data-en="Short documentary · 2023" data-zh="短纪录片 · 2023">短纪录片 · 2023</div>
+      <h3 class="work-title" data-en="Letters from Coventry" data-zh="考文垂来信">考文垂来信</h3>
+      <p class="work-desc" data-en="A 12-minute portrait of three students learning to call a foreign city home." data-zh="一部 12 分钟的纪录短片，关于三个留学生如何把一座陌生的城市叫做"家"。">一部 12 分钟的纪录短片，关于三个留学生如何把一座陌生的城市叫做"家"。</p>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-img">
+        <span class="work-num">№ 03</span>
+        <span class="work-glyph">P.</span>
+      </div>
+      <div class="work-tag" data-en="Podcast · 2024" data-zh="播客 · 2024">播客 · 2024</div>
+      <h3 class="work-title" data-en="Sidenotes" data-zh="边注">边注</h3>
+      <p class="work-desc" data-en="A bilingual reading podcast — one book, two voices, every other Sunday." data-zh="一档双语读书播客——一本书，两个声音，每隔一周更新。">一档双语读书播客——一本书，两个声音，每隔一周更新。</p>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-img">
+        <span class="work-num">№ 04</span>
+        <span class="work-glyph">M.</span>
+      </div>
+      <div class="work-tag" data-en="Editorial design · 2023" data-zh="刊物设计 · 2023">刊物设计 · 2023</div>
+      <h3 class="work-title" data-en="<em>Margins</em> Issue 01" data-zh="《<em>页边</em>》创刊号">《<em>页边</em>》创刊号</h3>
+      <p class="work-desc" data-en="A self-published zine of student writing, designed and printed in 200 copies." data-zh="一本自出版的学生写作合集，自行设计、印刷 200 册。">一本自出版的学生写作合集，自行设计、印刷 200 册。</p>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-img">
+        <span class="work-num">№ 05</span>
+        <span class="work-glyph">F.</span>
+      </div>
+      <div class="work-tag" data-en="Field research · 2025" data-zh="田野研究 · 2025">田野研究 · 2025</div>
+      <h3 class="work-title" data-en="Algorithmic Folklore" data-zh="算法民俗志">算法民俗志</h3>
+      <p class="work-desc" data-en="An ethnographic notebook tracing how TikTok subcultures invent their own slang." data-zh="一本田野笔记，追踪 TikTok 亚文化如何发明属于自己的语言。">一本田野笔记，追踪 TikTok 亚文化如何发明属于自己的语言。</p>
+    </article>
+
+    <article class="work reveal">
+      <div class="work-img">
+        <span class="work-num">№ 06</span>
+        <span class="work-glyph">C.</span>
+      </div>
+      <div class="work-tag" data-en="Brand campaign · 2024" data-zh="品牌项目 · 2024">品牌项目 · 2024</div>
+      <h3 class="work-title" data-en="Slow Coffee Co." data-zh="慢咖啡公司">慢咖啡公司</h3>
+      <p class="work-desc" data-en="Copywriting and content strategy for an indie roaster, from launch to first 10k followers." data-zh="为一家独立咖啡烘焙商撰写文案、规划内容——从上线到首个一万粉丝。">为一家独立咖啡烘焙商撰写文案、规划内容——从上线到首个一万粉丝。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline">
+  <div class="timeline-inner">
+    <div class="section-header reveal">
+      <div class="section-num">§ 03 / <span data-en="Timeline" data-zh="时间线">时间线</span></div>
+      <h2 class="section-title">
+        <span data-en="A brief" data-zh="一份简短的">一份简短的</span>
+        <em data-en="chronology." data-zh="编年。">编年。</em>
+      </h2>
+    </div>
+
+    <div class="timeline-list">
+      <div class="timeline-item reveal">
+        <div class="timeline-date" data-en="Feb 2026 — Now" data-zh="2026.02 — 至今">2026.02 — 至今</div>
+        <div>
+          <h3 class="timeline-title" data-en="<em>MA</em>, Digital Communication & Culture" data-zh="<em>硕士</em>，数字传播与文化">
+            <em>硕士</em>，数字传播与文化
+          </h3>
+          <div class="timeline-place" data-en="The University of Sydney" data-zh="悉尼大学">悉尼大学</div>
+          <p class="timeline-detail" data-en="Researching platform cultures, networked publics, and the future of digital storytelling." data-zh="研究平台文化、网络公众与数字叙事的未来。">研究平台文化、网络公众与数字叙事的未来。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date" data-en="2024 — 2025" data-zh="2024 — 2025">2024 — 2025</div>
+        <div>
+          <h3 class="timeline-title" data-en="<em>Gap year</em> — writing & freelancing" data-zh="<em>间隔年</em>——写作与自由职业">
+            <em>间隔年</em>——写作与自由职业
+          </h3>
+          <div class="timeline-place" data-en="Between London & Hangzhou" data-zh="伦敦与杭州之间">伦敦与杭州之间</div>
+          <p class="timeline-detail" data-en="Translating, copywriting, podcasting; preparing for postgraduate study." data-zh="翻译、文案撰写、播客制作；同时为研究生申请做准备。">翻译、文案撰写、播客制作；同时为研究生申请做准备。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date" data-en="2021 — 2024" data-zh="2021 — 2024">2021 — 2024</div>
+        <div>
+          <h3 class="timeline-title" data-en="<em>BA</em>, Media" data-zh="<em>本科</em>，传媒专业">
+            <em>本科</em>，传媒专业
+          </h3>
+          <div class="timeline-place" data-en="Coventry University, UK" data-zh="英国 · 考文垂大学">英国 · 考文垂大学</div>
+          <p class="timeline-detail" data-en="Graduated with a focus on media theory, documentary practice, and digital publishing." data-zh="主修方向：媒介理论、纪录片实践与数字出版。">主修方向：媒介理论、纪录片实践与数字出版。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date" data-en="11 Feb 2003" data-zh="2003.02.11">2003.02.11</div>
+        <div>
+          <h3 class="timeline-title" data-en="<em>Born.</em>" data-zh="<em>出生。</em>">
+            <em>出生。</em>
+          </h3>
+          <div class="timeline-place" data-en="China" data-zh="中国">中国</div>
+          <p class="timeline-detail" data-en="The story begins." data-zh="故事开始。">故事开始。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="reveal">
+    <div class="contact-mark">✶</div>
+    <h2 class="contact-headline">
+      <span data-en="Let's write" data-zh="一起来">一起来</span>
+      <em data-en="something together." data-zh="写点什么吧。">写点什么吧。</em>
+    </h2>
+    <p class="contact-sub" data-en="Open to collaboration, commissions, and a good cup of coffee." data-zh="欢迎合作、约稿，或一起喝杯好咖啡。">欢迎合作、约稿，或一起喝杯好咖啡。</p>
+
+    <a class="contact-mail" href="mailto:hello@qilepan.com">hello@qilepan.com</a>
+
+    <div class="socials">
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">小红书</a>
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">微信</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div data-en="© MMXXVI Qile Pan" data-zh="© MMXXVI · 潘其乐">© MMXXVI · 潘其乐</div>
+  <div class="ornament">— set in Fraunces & Cormorant —</div>
+  <div data-en="Sydney · Hand-coded" data-zh="手作于悉尼">手作于悉尼</div>
+</footer>
+
+</div>
+
+<script>
+  /* ============ Nav scroll state ============ */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  /* ============ Reveal on scroll ============ */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ============ Bilingual toggle ============ */
+  const btn = document.getElementById('langToggle');
+  let lang = 'zh';
+
+  btn.addEventListener('click', () => {
+    lang = (lang === 'zh') ? 'en' : 'zh';
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+    btn.textContent = (lang === 'zh') ? 'EN / 中' : '中 / EN';
+
+    document.querySelectorAll('[data-en][data-zh]').forEach(el => {
+      const text = el.getAttribute('data-' + lang);
+      // Allow basic <em> tags in dataset content
+      if (text.includes('<em>') || text.includes('</em>')) {
+        el.innerHTML = text;
+      } else {
+        el.textContent = text;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
